@@ -75,10 +75,10 @@ export function Contact() {
                 <div>
                   <h4 className="text-foreground font-medium mb-1">{t('contact.email')}</h4>
                   <a
-                    href="mailto:jlozano.devcode@gmail.com"
+                    href="mailto:hi@jaicker.dev"
                     className="text-muted-foreground hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                   >
-                    jlozano.devcode@gmail.com
+                    hi@jaicker.dev
                   </a>
                 </div>
               </div>

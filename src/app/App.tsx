@@ -28,7 +28,7 @@ export default function App() {
       <footer className="border-t border-[var(--glass-border)] py-8 text-center bg-background relative z-10">
         <div className="flex justify-center gap-6 mb-4">
           <a
-            href="mailto:jlozano.devcode@gmail.com"
+            href="mailto:hi@jaicker.dev"
             target="_blank"
             rel="noreferrer"
             className="text-muted-foreground hover:text-foreground transition-colors"

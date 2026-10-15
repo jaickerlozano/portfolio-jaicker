@@ -145,7 +145,7 @@ Every push to the `main` branch automatically triggers the GitHub Actions workfl
 
 - 💼 **LinkedIn:** [Jaicker Rafael Lozano Flores](https://www.linkedin.com/in/jaicker-rafael-lozano-flores-970197264/)
 - 🐙 **GitHub:** [@jaickerlozano](https://github.com/jaickerlozano)
-- ✉️ **Email:** [jlozano.devcode@gmail.com](mailto:jlozano.devcode@gmail.com)
+- ✉️ **Email:** [hi@jaicker.dev](mailto:hi@jaicker.dev)
 - 💬 **WhatsApp:** [+56 9 5851 4284](https://wa.me/56958514284)
 
 ---

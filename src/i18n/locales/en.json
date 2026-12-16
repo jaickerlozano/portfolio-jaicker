@@ -73,7 +73,7 @@
     "titleHighlight": "Engineering",
     "titleEnd": " to Code",
     "paragraph1": "I started my career as an Industrial Process Engineer, where I learned to optimize complex systems, analyze bottlenecks, and find efficient solutions to structural problems.",
-    "paragraph2": "I brought that same analytical mindset into software development. Today I'm a Full Stack Developer, building end-to-end applications with Python/Django on the backend and React/TypeScript on the frontend.",
+    "paragraph2": "I brought that same analytical mindset into software development. Today I'm a Full Stack Developer, building end-to-end applications with Python/Django on the backend and React/TypeScript on the frontend. My first client, a property management firm, already runs in production the bank reconciliation app I built for their team.",
     "paragraph3": "I integrate AI Agents into my workflow to optimize architecture and accelerate deliveries, without losing focus on the fundamentals: clean code, testing, and good design practices.",
     "microCards": {
       "backend": {
@@ -112,7 +112,21 @@
     "production": "Production Ready",
     "liveDemo": "Live Demo",
     "viewCode": "Source Code",
+    "viewPost": "View on LinkedIn",
+    "comingSoon": "Coming soon",
+    "aria": {
+      "viewCode": "View {{title}} source code on GitHub",
+      "viewPost": "View {{title}} post on LinkedIn",
+      "liveDemo": "Visit {{title}} live demo"
+    },
     "items": {
+      "concilia": {
+        "title": "Concilia Comunidades | Automated Bank Reconciliation",
+        "badge": "In Production",
+        "clientBadge": "First Client",
+        "description": "Built as a real engagement for a property management firm in Chile, where it now runs in production. It matches income and expense ledgers against bank statements (Santander, BCI, Banco de Chile, Scotiabank), suggests matches, carries pending items month to month, and exports PDF and Excel reports. Validated against the client's real reconciliations with a $0 difference. Its version with fictional data is my Full Stack Master's final project.",
+        "impact": "From manual hours to a $0 difference"
+      },
       "inventory": {
         "title": "Inventory System | Full-Stack Management",
         "badge": "Production Ready",

@@ -73,7 +73,7 @@
     "titleHighlight": "Procesos",
     "titleEnd": " a Código",
     "paragraph1": "Comencé mi carrera como Ingeniero de Procesos Industriales, donde aprendí a optimizar sistemas complejos, analizar cuellos de botella y encontrar soluciones eficientes a problemas estructurales.",
-    "paragraph2": "Esa misma mentalidad analítica la llevé al desarrollo de software. Hoy soy Desarrollador Full Stack, construyendo aplicaciones end-to-end con Python/Django en el backend y React/TypeScript en el frontend.",
+    "paragraph2": "Esa misma mentalidad analítica la llevé al desarrollo de software. Hoy soy Desarrollador Full Stack, construyendo aplicaciones end-to-end con Python/Django en el backend y React/TypeScript en el frontend. Mi primer cliente, una administradora de condominios, ya usa en producción la aplicación de conciliaciones bancarias que desarrollé para su equipo.",
     "paragraph3": "Integro AI Agents en mi flujo de trabajo para optimizar arquitectura y acelerar entregas, sin perder el foco en las bases: código limpio, testing, y buenas prácticas de diseño.",
     "microCards": {
       "backend": {
@@ -112,7 +112,21 @@
     "production": "En Producción",
     "liveDemo": "Demo en Vivo",
     "viewCode": "Código",
+    "viewPost": "Ver en LinkedIn",
+    "comingSoon": "Próximamente online",
+    "aria": {
+      "viewCode": "Ver código de {{title}} en GitHub",
+      "viewPost": "Ver publicación de {{title}} en LinkedIn",
+      "liveDemo": "Visitar demo de {{title}}"
+    },
     "items": {
+      "concilia": {
+        "title": "Concilia Comunidades | Conciliación Bancaria Automatizada",
+        "badge": "En Producción",
+        "clientBadge": "Primer Cliente",
+        "description": "Nació como un encargo real para una administradora de condominios en Chile, donde hoy está en producción. Cruza los libros de ingresos y egresos con la cartola del banco (Santander, BCI, Banco de Chile, Scotiabank), propone los cruces, arrastra pendientes mes a mes y genera el informe en PDF y Excel. Validado contra conciliaciones reales del cliente con diferencia $0. Su versión con datos ficticios es mi Proyecto Final del Máster Full Stack.",
+        "impact": "De horas manuales a diferencia $0"
+      },
       "inventory": {
         "title": "Inventory System | Full-Stack Management",
         "badge": "En Producción",

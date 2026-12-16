@@ -1,26 +1,40 @@
-import React from 'react';
 import { motion } from 'motion/react';
-import { ExternalLink, Hammer, CheckCircle2, Sparkles } from 'lucide-react';
+import { ExternalLink, Hammer, CheckCircle2, Sparkles, Briefcase } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { GithubIcon } from '../../components/icons';
+import { GithubIcon, LinkedinIcon } from '../../components/icons';
 
+import conciliaImg from '../../assets/img/concilia-comunidades.webp';
 import bookingManagerImg from '../../assets/img/booking-manager.png';
 import inventorySystemImg from '../../assets/img/inventory-sistem.png';
 import codigoSecretoImg from '../../assets/img/codigo-secreto.jpg';
 import vendingServicesImg from '../../assets/img/vending-services.jpg';
 
 export interface ProjectConfig {
-  id: 'inventory' | 'booking' | 'ecommerce' | 'vending';
+  id: 'concilia' | 'inventory' | 'booking' | 'ecommerce' | 'vending';
   tags: string[];
   image: string;
   span: string;
   featured: boolean;
   isUnderConstruction?: boolean;
+  /** Built for a paying client: shows the client badge from i18n (`clientBadge`). */
+  isClientProject?: boolean;
   github?: string;
   demo?: string;
+  /** Public post announcing the project (e.g. LinkedIn). */
+  post?: string;
 }
 
 const PROJECTS: ProjectConfig[] = [
+  {
+    id: 'concilia',
+    tags: ['Django 5.2', 'Django REST', 'React 19', 'TypeScript', 'PostgreSQL 16', 'PDF & Excel'],
+    image: conciliaImg,
+    span: 'col-span-1 md:col-span-2 lg:col-span-3',
+    featured: true,
+    isClientProject: true,
+    demo: 'https://conciliaciones.jaicker.dev',
+    post: 'https://www.linkedin.com/feed/update/urn:li:activity:7537561005271293952/',
+  },
   {
     id: 'inventory',
     tags: ['Django REST', 'React 19', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Vite'],
@@ -133,7 +147,7 @@ export function BentoProjects() {
 
                 {/* Card Top: Badges */}
                 <div className="relative z-10 flex items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {project.isUnderConstruction ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                         <Hammer size={13} className="animate-spin-slow" />
@@ -143,6 +157,12 @@ export function BentoProjects() {
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                         <CheckCircle2 size={13} />
                         {badge}
+                      </span>
+                    )}
+                    {project.isClientProject && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30">
+                        <Briefcase size={13} />
+                        {t(`${itemKey}.clientBadge`)}
                       </span>
                     )}
                   </div>
@@ -182,27 +202,42 @@ export function BentoProjects() {
                   </div>
 
                   {/* Action Links - Always visible at bottom */}
-                  <div className="flex items-center justify-between pt-3 mt-4 border-t border-[var(--glass-border)]">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Ver código de ${title} en GitHub`}
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors py-1"
-                      >
-                        <GithubIcon size={16} />
-                        <span>{t('projects.viewCode')}</span>
-                      </a>
-                    )}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 mt-4 border-t border-[var(--glass-border)]">
+                    <div className="flex items-center gap-4">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={t('projects.aria.viewCode', { title })}
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors py-1"
+                        >
+                          <GithubIcon size={16} />
+                          <span>{t('projects.viewCode')}</span>
+                        </a>
+                      )}
+
+                      {project.post && (
+                        <a
+                          href={project.post}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={t('projects.aria.viewPost', { title })}
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors py-1"
+                        >
+                          <LinkedinIcon size={16} />
+                          <span>{t('projects.viewPost')}</span>
+                        </a>
+                      )}
+                    </div>
 
                     {project.demo ? (
                       <a
                         href={project.demo}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`Visitar demo de ${title}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500 text-cyan-600 dark:text-cyan-400 hover:text-white dark:hover:text-gray-900 border border-cyan-500/30 text-xs sm:text-sm font-semibold transition-all shadow-sm group/btn"
+                        aria-label={t('projects.aria.liveDemo', { title })}
+                        className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500 text-cyan-600 dark:text-cyan-400 hover:text-white dark:hover:text-gray-900 border border-cyan-500/30 text-xs sm:text-sm font-semibold transition-all shadow-sm group/btn"
                       >
                         <ExternalLink
                           size={14}
@@ -212,7 +247,7 @@ export function BentoProjects() {
                       </a>
                     ) : project.isUnderConstruction ? (
                       <span className="text-xs text-amber-600/90 dark:text-amber-400/90 font-mono italic">
-                        Próximamente online
+                        {t('projects.comingSoon')}
                       </span>
                     ) : null}
                   </div>

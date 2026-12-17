@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'motion/react';
 import profileImg from '../../assets/img/foto-portfolio.jpg';
 import { Code2, Cog, Server } from 'lucide-react';
@@ -9,7 +8,7 @@ export function Story() {
   return (
     <section id="about" className="py-24 relative z-10">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:col-span-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Image & Glow */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -23,7 +22,7 @@ export function Story() {
               <div className="absolute inset-2 bg-surface rounded-full border border-[var(--glass-border)] z-10 overflow-hidden">
                 <img
                   src={profileImg}
-                  alt="Jaicker Lozano - Full Stack Developer"
+                  alt={t('story.photoAlt')}
                   className="w-full h-[130%] object-cover opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-700 grayscale hover:grayscale-0 mix-blend-luminosity hover:mix-blend-normal"
                   loading="lazy"
                   decoding="async"
@@ -56,7 +55,7 @@ export function Story() {
 
             {/* Micro-cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
-              <div className="bg-[var(--glass)] border border-[var(--glass-border)] rounded-xl p-5 hover:bg-[var(--glass-hover)] transition-colors">
+              <div className="bg-surface dark:bg-[var(--glass)] border border-[var(--glass-border)] shadow-[var(--card-shadow)] rounded-xl p-5 hover:bg-[var(--glass-hover)] transition-colors">
                 <Server className="text-indigo-500 dark:text-indigo-400 mb-3" size={24} />
                 <h3 className="text-foreground font-medium mb-1">
                   {t('story.microCards.backend.title')}
@@ -65,7 +64,7 @@ export function Story() {
                   {t('story.microCards.backend.description')}
                 </p>
               </div>
-              <div className="bg-[var(--glass)] border border-[var(--glass-border)] rounded-xl p-5 hover:bg-[var(--glass-hover)] transition-colors">
+              <div className="bg-surface dark:bg-[var(--glass)] border border-[var(--glass-border)] shadow-[var(--card-shadow)] rounded-xl p-5 hover:bg-[var(--glass-hover)] transition-colors">
                 <Code2 className="text-cyan-500 dark:text-cyan-400 mb-3" size={24} />
                 <h3 className="text-foreground font-medium mb-1">
                   {t('story.microCards.frontend.title')}
@@ -74,7 +73,7 @@ export function Story() {
                   {t('story.microCards.frontend.description')}
                 </p>
               </div>
-              <div className="bg-[var(--glass)] border border-[var(--glass-border)] rounded-xl p-5 hover:bg-[var(--glass-hover)] transition-colors">
+              <div className="bg-surface dark:bg-[var(--glass)] border border-[var(--glass-border)] shadow-[var(--card-shadow)] rounded-xl p-5 hover:bg-[var(--glass-hover)] transition-colors">
                 <Cog className="text-indigo-500 dark:text-indigo-400 mb-3" size={24} />
                 <h3 className="text-foreground font-medium mb-1">
                   {t('story.microCards.ai.title')}

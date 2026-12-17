@@ -60,7 +60,7 @@ export function Contact() {
 
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-[var(--glass)] flex items-center justify-center border border-[var(--glass-border)] shrink-0">
+                <div className="w-12 h-12 rounded-full bg-surface dark:bg-[var(--glass)] shadow-[var(--card-shadow)] flex items-center justify-center border border-[var(--glass-border)] shrink-0">
                   <MapPin className="text-cyan-500 dark:text-cyan-400" size={20} />
                 </div>
                 <div>
@@ -69,7 +69,7 @@ export function Contact() {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-[var(--glass)] flex items-center justify-center border border-[var(--glass-border)] shrink-0">
+                <div className="w-12 h-12 rounded-full bg-surface dark:bg-[var(--glass)] shadow-[var(--card-shadow)] flex items-center justify-center border border-[var(--glass-border)] shrink-0">
                   <Mail className="text-indigo-500 dark:text-indigo-400" size={20} />
                 </div>
                 <div>
@@ -90,7 +90,7 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-[var(--glass)] p-8 border border-[var(--glass-border)] rounded-2xl backdrop-blur-sm"
+            className="bg-surface dark:bg-[var(--glass)] p-8 border border-[var(--glass-border)] shadow-[var(--card-shadow)] rounded-2xl backdrop-blur-sm"
           >
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
@@ -159,12 +159,12 @@ export function Contact() {
               </button>
 
               {status === 'success' && (
-                <p className="text-green-500 dark:text-green-400 text-center mt-4">
+                <p className="text-green-700 dark:text-green-400 text-center mt-4">
                   {t('contact.form.success')}
                 </p>
               )}
               {status === 'error' && (
-                <p className="text-red-500 dark:text-red-400 text-center mt-4">
+                <p className="text-red-700 dark:text-red-400 text-center mt-4">
                   {t('contact.form.error')}
                 </p>
               )}

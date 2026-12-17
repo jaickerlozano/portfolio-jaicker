@@ -59,6 +59,11 @@
         ],
         "stack": ["REST APIs", "PostgreSQL", "Cloudinary", "Render"]
       }
+    },
+    "banner": {
+      "title": "Engineering Focus & Quality Assurance",
+      "description": "Clean architecture, automated testing and direct support at every stage of the project.",
+      "cta": "Get a Quote"
     }
   },
   "about": {
@@ -88,7 +93,8 @@
         "title": "AI-Driven",
         "description": "AI agents for architecture and efficiency."
       }
-    }
+    },
+    "photoAlt": "Jaicker Lozano - Full Stack Developer"
   },
   "skills": {
     "title": "Tech",
@@ -174,7 +180,13 @@
     }
   },
   "footer": {
-    "copyright": "Jaicker Lozano. Full Stack Developer | Django + React + AI-Driven"
+    "copyright": "Jaicker Lozano. Full Stack Developer | Django + React + AI-Driven",
+    "links": {
+      "email": "Send email",
+      "linkedin": "LinkedIn profile",
+      "github": "GitHub profile",
+      "whatsapp": "WhatsApp contact"
+    }
   },
   "language": {
     "switch": "Switch to Spanish"

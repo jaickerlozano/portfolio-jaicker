@@ -13,6 +13,10 @@ export default function App() {
     <div className="min-h-screen bg-background text-foreground selection:bg-indigo-500/30 selection:text-foreground">
       {/* Global Background Noise / Gradient */}
       <div className="fixed inset-0 pointer-events-none opacity-40 z-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-[var(--gradient-from)] via-[var(--gradient-via)] to-[var(--gradient-to)]"></div>
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0 [background-image:var(--page-aurora)]"
+      ></div>
 
       <Navbar />
 
@@ -29,13 +33,12 @@ export default function App() {
         <div className="flex justify-center gap-6 mb-4">
           <a
             href="mailto:hi@jaicker.dev"
-            target="_blank"
-            rel="noreferrer"
             className="text-muted-foreground hover:text-foreground transition-colors"
-            title="Correo"
-            aria-label="Send email"
+            title={t('footer.links.email')}
+            aria-label={t('footer.links.email')}
           >
             <svg
+              aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="20"
               height="20"
@@ -55,10 +58,11 @@ export default function App() {
             target="_blank"
             rel="noreferrer"
             className="text-muted-foreground hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors"
-            title="LinkedIn"
-            aria-label="LinkedIn Profile"
+            title={t('footer.links.linkedin')}
+            aria-label={t('footer.links.linkedin')}
           >
             <svg
+              aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="20"
               height="20"
@@ -79,10 +83,11 @@ export default function App() {
             target="_blank"
             rel="noreferrer"
             className="text-muted-foreground hover:text-foreground transition-colors"
-            title="GitHub"
-            aria-label="GitHub Profile"
+            title={t('footer.links.github')}
+            aria-label={t('footer.links.github')}
           >
             <svg
+              aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="20"
               height="20"
@@ -102,10 +107,11 @@ export default function App() {
             target="_blank"
             rel="noreferrer"
             className="text-muted-foreground hover:text-green-500 dark:hover:text-green-400 transition-colors"
-            title="WhatsApp"
-            aria-label="WhatsApp Contact"
+            title={t('footer.links.whatsapp')}
+            aria-label={t('footer.links.whatsapp')}
           >
             <svg
+              aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="20"
               height="20"

@@ -3,9 +3,11 @@ import { useState, useEffect, useCallback } from 'react';
 export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
+/** Theme used until the visitor picks one with the toggle. */
+const DEFAULT_THEME: Theme = 'dark';
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return DEFAULT_THEME;
 
   try {
     const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
@@ -14,7 +16,7 @@ function getInitialTheme(): Theme {
     // localStorage unavailable (e.g. private mode, restricted iframe)
   }
 
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return DEFAULT_THEME;
 }
 
 export function useTheme() {

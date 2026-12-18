@@ -4,7 +4,8 @@
     "services": "Servicios",
     "projects": "Proyectos",
     "about": "Sobre mí",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "toggleMenu": "Abrir o cerrar menú de navegación"
   },
   "hero": {
     "available": "Disponible para proyectos y consultoría",

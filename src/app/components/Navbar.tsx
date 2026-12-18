@@ -5,6 +5,11 @@ import { Menu, X, Globe, Sun, Moon } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../../components/icons';
 import { useTheme } from '../../hooks/useTheme';
 
+const ICON_BASE_CLASS =
+  'text-white hover:text-cyan-200 dark:text-muted-foreground transition-colors';
+const ICON_CONTROL_CLASS = `${ICON_BASE_CLASS} dark:hover:text-foreground`;
+const LINKEDIN_ICON_CLASS = `${ICON_BASE_CLASS} dark:hover:text-indigo-400`;
+
 export function Navbar() {
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useTheme();
@@ -29,6 +34,11 @@ export function Navbar() {
     }
   };
 
+  const themeLabel =
+    theme === 'dark'
+      ? t('theme.switchToLight', 'Switch to light mode')
+      : t('theme.switchToDark', 'Switch to dark mode');
+
   const navLinks = [
     { name: t('nav.home'), href: '#home' },
     { name: t('nav.services'), href: '#services' },
@@ -44,39 +54,39 @@ export function Navbar() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-background/80 backdrop-blur-md border-b border-[var(--glass-border)] py-4'
-          : 'bg-transparent py-6'
+          ? 'bg-gradient-to-r from-indigo-600/95 via-purple-600/95 to-fuchsia-600/95 backdrop-blur-md shadow-xl shadow-purple-600/25 border-b border-white/20 dark:bg-none dark:bg-background/80 dark:shadow-none dark:border-[var(--glass-border)] py-4'
+          : 'bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 shadow-lg shadow-purple-500/20 border-b border-white/15 dark:bg-none dark:bg-transparent dark:shadow-none dark:border-transparent py-6'
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <a
           href="#home"
-          className="text-xl font-bold tracking-tighter text-foreground flex items-center gap-2"
+          className="text-xl font-bold tracking-tighter text-white dark:text-foreground flex items-center gap-2"
         >
-          <span className="text-indigo-500">JL</span>
+          <span className="text-cyan-300 dark:text-indigo-500">JL</span>
           <span className="hidden sm:inline">Jaicker Lozano</span>
         </a>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-6 text-sm font-medium text-muted-foreground">
+          <ul className="flex items-center gap-6 text-sm font-medium text-white dark:text-muted-foreground">
             {navLinks.map(link => (
               <li key={link.name}>
                 <a
                   href={link.href}
-                  className="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors duration-200 relative group"
+                  className="hover:text-cyan-200 dark:hover:text-cyan-400 transition-colors duration-200 relative group"
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-cyan-500 dark:bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-cyan-300 dark:bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center gap-4 border-l border-[var(--glass-border)] pl-6">
+          <div className="flex items-center gap-4 border-l border-white/25 dark:border-[var(--glass-border)] pl-6">
             <button
               onClick={toggleLanguage}
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className={ICON_CONTROL_CLASS}
               title={t('language.switch')}
               aria-label={t('language.switch')}
             >
@@ -84,17 +94,9 @@ export function Navbar() {
             </button>
             <button
               onClick={toggleTheme}
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              title={
-                theme === 'dark'
-                  ? t('theme.switchToLight', 'Switch to light mode')
-                  : t('theme.switchToDark', 'Switch to dark mode')
-              }
-              aria-label={
-                theme === 'dark'
-                  ? t('theme.switchToLight', 'Switch to light mode')
-                  : t('theme.switchToDark', 'Switch to dark mode')
-              }
+              className={ICON_CONTROL_CLASS}
+              title={themeLabel}
+              aria-label={themeLabel}
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
@@ -102,7 +104,9 @@ export function Navbar() {
               href="https://github.com/JaickerLozano"
               target="_blank"
               rel="noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className={ICON_CONTROL_CLASS}
+              title={t('footer.links.github', 'GitHub profile')}
+              aria-label={t('footer.links.github', 'GitHub profile')}
             >
               <GithubIcon size={18} />
             </a>
@@ -110,7 +114,9 @@ export function Navbar() {
               href="https://www.linkedin.com/in/jaicker-rafael-lozano-flores-970197264/"
               target="_blank"
               rel="noreferrer"
-              className="text-muted-foreground hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors"
+              className={LINKEDIN_ICON_CLASS}
+              title={t('footer.links.linkedin', 'LinkedIn profile')}
+              aria-label={t('footer.links.linkedin', 'LinkedIn profile')}
             >
               <LinkedinIcon size={18} />
             </a>
@@ -119,9 +125,10 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-muted-foreground hover:text-foreground"
+          className={`md:hidden ${ICON_CONTROL_CLASS}`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle mobile menu"
+          aria-label={t('nav.toggleMenu', 'Toggle mobile menu')}
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -134,7 +141,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-surface border-b border-[var(--glass-border)] overflow-hidden"
+            className="md:hidden bg-gradient-to-b from-purple-700 to-indigo-800 border-b border-white/20 dark:bg-none dark:bg-surface dark:border-[var(--glass-border)] overflow-hidden"
           >
             <ul className="flex flex-col px-6 py-4 gap-4">
               {navLinks.map(link => (
@@ -142,7 +149,7 @@ export function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 py-2"
+                    className="block text-white hover:text-cyan-200 dark:text-muted-foreground dark:hover:text-cyan-400 py-2"
                   >
                     {link.name}
                   </a>

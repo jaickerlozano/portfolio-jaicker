@@ -4,7 +4,8 @@
     "services": "Services",
     "projects": "Projects",
     "about": "About Me",
-    "contact": "Contact"
+    "contact": "Contact",
+    "toggleMenu": "Toggle mobile menu"
   },
   "hero": {
     "available": "Available for projects & consulting",
